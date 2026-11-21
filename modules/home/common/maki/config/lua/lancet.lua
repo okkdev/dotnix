@@ -27,6 +27,7 @@ maki.api.set_slot("permission.prompt", function(prev, req, ctx)
 	if enabled and req.tool == "bash" then
 		local v, err = classify(req.input.command)
 		if v and v.classification == "not_flagged" then
+			maki.ui.flash("lancet: allowed")
 			return { decision = "allow" }
 		end
 		maki.ui.flash("lancet: " .. (v and v.classification or tostring(err)))

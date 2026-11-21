@@ -48,7 +48,21 @@
       enable = true;
       wifi.powersave = true;
     };
-    firewall.enable = true;
+    firewall = {
+      enable = true;
+      allowedTCPPorts = [
+        # dev servers
+        3000
+        4321
+        1234
+        8000
+        8080
+        53317 # localsend
+      ];
+      allowedUDPPorts = [
+        53317 # localsend discovery
+      ];
+    };
   };
   hardware.bluetooth.enable = true;
 

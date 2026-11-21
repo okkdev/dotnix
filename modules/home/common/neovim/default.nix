@@ -106,7 +106,7 @@ in
       nvim-web-devicons
 
       # ui
-      # bg-nvim
+      bg-nvim
 
       # themes
       lush-nvim

@@ -39,65 +39,56 @@ self: super: {
 
   # Vim Plugins
   vimPlugins = super.vimPlugins // rec {
-    bg-nvim = super.vimUtils.buildVimPlugin {
-      pname = "bg-nvim";
-      version = "2025-05-18";
-      src = super.fetchFromGitHub {
-        owner = "typicode";
-        repo = "bg.nvim";
-        rev = "df916e4df2493ee302eea62185ed014ba7ca40d9";
-        sha256 = "sha256-H+ZFX0hE9te6qo+fzUuWngHOEf0zGyHkEIQIYvyTzTI=";
-      };
-    };
     vclib-nvim = super.vimUtils.buildVimPlugin {
       pname = "vclib-nvim";
-      version = "2025-09-19";
+      version = "2026-11-30";
       src = super.fetchFromGitHub {
         owner = "algmyr";
         repo = "vclib.nvim";
-        rev = "429bc13051b604c5f750913c57c0a07b11ddf94d";
-        sha256 = "sha256-0Vhd+zyrDnXhM0q0HAbQWjlG7TP9RHIoOJP6FBedJCE=";
+        rev = "c83945c63dc0c5c8687ba0eff5a40af1f8bf6002";
+        sha256 = "sha256-LhaWlULVoCjJ9Qi4xSJFJqU/yBbQ8R1EoMUt0t2BPSs=";
       };
     };
     vcmarkers-nvim = super.vimUtils.buildVimPlugin {
       dependencies = [ vclib-nvim ];
       pname = "vcmarkers-nvim";
-      version = "2025-09-19";
+      version = "2026-11-30";
       src = super.fetchFromGitHub {
         owner = "algmyr";
         repo = "vcmarkers.nvim";
-        rev = "f5e540ac078fd0f7b2e08c3a3cc565bdb262f531";
-        sha256 = "sha256-K8Vb+lErFJzYYQo9xJk/yGCLljn/r9wcILmLlWhmhm0=";
+        rev = "c83f72c422473bb430d09280d8bd7c0aa903df1a";
+        sha256 = "sha256-heUK7J9dVjZvkgQ+s7Ae0fXeDy5CLvHumhwhXLhov7o=";
       };
     };
     everforest-nvim = super.vimUtils.buildVimPlugin {
       pname = "everforest-nvim";
-      version = "2025-05-18";
+      version = "2026-11-30";
       src = super.fetchFromGitHub {
         owner = "neanias";
         repo = "everforest-nvim";
-        rev = "2eb7c348f880ba93de4d98cae049c9441f5d4d49";
-        sha256 = "sha256-LMIGPDhKZVqriGuPR9ICVo55QdyByLXOoRK82KfsRxU=";
+        rev = "a0e9edc57379e8feafc6ba207c26dbb12fc1b6d8";
+        sha256 = "sha256-+/GahVEA2ensvI/EWCH/tRVbCYUxAKPXmyzZEra8u40=";
       };
     };
     uiua-vim = super.vimUtils.buildVimPlugin {
       pname = "uiua-vim";
-      version = "2024-11-04";
+      version = "2026-11-30";
       src = super.fetchFromGitHub {
         owner = "Apeiros-46B";
         repo = "uiua.vim";
-        rev = "7088832aa53258a30ec50639193af8510f621f69";
-        sha256 = "sha256-UERcpf+3kKKgJjWT6FSWu4BJOcKYOSzwqArJVWlocIE=";
+        rev = "5071e4a22fd2952617ae995cd3fab737c77753ae";
+        sha256 = "sha256-ppTyUS1MZbmZavluI61SsnbzyMrZNEpjVpPrunFFK84=";
       };
     };
     mdx-nvim = super.vimUtils.buildVimPlugin {
       pname = "mdx-nvim";
-      version = "2026-03-30";
+      nvimSkipModules = [ "minimal-init" ];
+      version = "2026-11-30";
       src = super.fetchFromGitHub {
         owner = "davidmh";
         repo = "mdx.nvim";
-        rev = "c2644328587bbd58eede41b2cd0c1ccc99175661";
-        sha256 = "sha256-1yFasKL2UKRd/j9nn8mjiFZOs9sR2GKomoCejtL1XIs=";
+        rev = "6c3dc7c4a4b58b5d86404c21a9b4655282ca08c5";
+        sha256 = "sha256-gkEz2fGQxZkqrJwVyB1LW8d6Z3BUR+nm4e7qX5D3Ak4=";
       };
     };
   };
