@@ -69,6 +69,7 @@
     chez
     janet
     jpm
+    ghc
 
     # LSPs and formatters
     biome
@@ -79,6 +80,7 @@
     fennel-ls
     fnlfmt
     gdtoolkit_4
+    haskell-language-server
     janet-format
     mdx-language-server
     nixd
