@@ -55,6 +55,21 @@ let
     ];
 
     text = ''
+      MAKI_ARGS=()
+      EXTRA_MOUNTS=()
+      MOUNT_PATHS=()
+
+      while [[ $# -gt 0 ]]; do
+        case "$1" in
+          --mount)
+            EXTRA_MOUNTS+=(--ro-bind "''${2%/}" "''${2%/}")
+            MOUNT_PATHS+=("''${2%/}")
+            shift 2
+            ;;
+          *) MAKI_ARGS+=("$1"); shift ;;
+        esac
+      done
+
       RO_PATHS=(
         /usr
         /bin
@@ -102,21 +117,29 @@ let
         RW_BINDS+=(--bind "$dir" "$dir")
       done
 
+      hide_gitignored() {
+        local dir="$1"
+        if git -C "$dir" rev-parse --git-dir > /dev/null 2>&1; then
+          while IFS= read -r file; do
+            [[ "$file" =~ ^\.maki(/|$) ]] && continue
+            [[ "$file" =~ (^|/)(AGENTS(\.local)?|CLAUDE)\.md$ ]] && continue
+            [[ "$file" =~ (^|/)(node_modules|vendor|build|target|\.venv|\.jj)(/|$) ]] && continue
+            if [[ -L "$dir/$file" ]]; then
+              continue
+            elif [[ -d "$dir/$file" ]]; then
+              HIDE_BINDS+=(--tmpfs "$dir/$file")
+            elif [[ -f "$dir/$file" ]]; then
+              HIDE_BINDS+=(--ro-bind /dev/null "$dir/$file")
+            fi
+          done < <(git -C "$dir" ls-files --ignored --exclude-standard --others --directory)
+        fi
+      }
+
       HIDE_BINDS=()
-      if git rev-parse --git-dir > /dev/null 2>&1; then
-        while IFS= read -r file; do
-          [[ "$file" =~ ^\.maki(/|$) ]] && continue
-          [[ "$file" =~ (^|/)(AGENTS(\.local)?|CLAUDE)\.md$ ]] && continue
-          [[ "$file" =~ (^|/)(node_modules|vendor|build|target|\.venv|\.jj)(/|$) ]] && continue
-          if [[ -L "$file" ]]; then
-            continue
-          elif [[ -d "$file" ]]; then
-            HIDE_BINDS+=(--tmpfs "$PWD/$file")
-          elif [[ -f "$file" ]]; then
-            HIDE_BINDS+=(--ro-bind /dev/null "$PWD/$file")
-          fi
-        done < <(git ls-files --ignored --exclude-standard --others --directory)
-      fi
+      hide_gitignored "$PWD"
+      for mpath in "''${MOUNT_PATHS[@]}"; do
+        hide_gitignored "$mpath"
+      done
 
       exec bwrap \
         "''${RO_BINDS[@]}" \
@@ -133,8 +156,9 @@ let
         --unshare-pid \
         --die-with-parent \
         --chdir "$PWD" \
+        "''${EXTRA_MOUNTS[@]}" \
         "''${HIDE_BINDS[@]}" \
-        maki "$@"
+        maki "''${MAKI_ARGS[@]}"
     '';
   };
 in

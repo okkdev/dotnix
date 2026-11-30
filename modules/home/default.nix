@@ -11,6 +11,7 @@
     ./common/claude-code.nix
     ./common/herdr.nix
     ./common/maki
+    ./common/ssh.nix
   ];
 
   home.sessionVariables = {
@@ -51,8 +52,8 @@
     beam29Packages.elixir_1_20
     # dotnetCorePackages.dotnet_9.sdk
     # mono
-    nodejs_24
-    corepack_24
+    nodejs_26
+    corepack
     typescript
     luaPackages.fennel
     gcc
