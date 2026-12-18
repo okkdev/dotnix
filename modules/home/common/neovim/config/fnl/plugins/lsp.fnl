@@ -5,7 +5,7 @@
                      :callback (fn [event]
                                  (fn map [keys func desc]
                                    (vim.keymap.set :n keys func
-                                                   {:buffer event.buf : desc}))
+                                                   {:buf event.buf : desc}))
 
                                  (map :K vim.lsp.buf.hover
                                       "hover documentation")
@@ -19,10 +19,10 @@
                                  (when (and client
                                             client.server_capabilities.documentHighlightProvider)
                                    (autocmd [:CursorHold :CursorHoldI]
-                                            {:buffer event.buf
+                                            {:buf event.buf
                                              :callback vim.lsp.buf.document_highlight})
                                    (autocmd [:CursorMoved :CursorMovedI]
-                                            {:buffer event.buf
+                                            {:buf event.buf
                                              :callback vim.lsp.buf.clear_references}))
                                  nil)})
 

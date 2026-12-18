@@ -5,9 +5,6 @@
 ; Set maplocalleader to space for buffer-local mappings
 (set vim.g.maplocalleader " ")
 
-(map [:n] :Q :<nop> {:desc "Disable Ex mode"})
-(map [:n] "q:" :<nop> {:desc "Disable command history"})
-
 (map [:n] :<leader>k :<C-^> {:desc "Switch to last buffer"})
 
 (map [:n :x :i] :<D-s> :<cmd>w<cr> {:desc :Save})
@@ -28,7 +25,13 @@
 
 (map [:x] "/" "\"sy:/\\V<C-r>s<CR>N" {:desc "Search for selection"})
 
-(map [:n] :<Esc> :<cmd>nohlsearch<CR><Esc> {:desc "Clear search highlights"})
+(local mc-ns (vim.api.nvim_create_namespace :nvim.multicursor))
+
+(map [:n] :<Esc>
+     (fn []
+       (vim.api.nvim_buf_clear_namespace 0 mc-ns 0 -1)
+       (vim.cmd.nohlsearch))
+     {:desc "Clear multicursors and search highlights"})
 
 (map [:n] "<" "<<" {:desc "simpler unindent"})
 (map [:n] ">" ">>" {:desc "simpler indent"})

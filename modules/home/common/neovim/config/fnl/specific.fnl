@@ -8,8 +8,8 @@
          {:pattern [:markdown :mdx :norg :text :codecompanion]
           :callback (fn []
                       (set vim.opt_local.wrap true)
-                      (vim.keymap.set [:n :x] :j :gj {:buffer true})
-                      (vim.keymap.set [:n :x] :k :gk {:buffer true}))
+                      (vim.keymap.set [:n :x] :j :gj {:buf true})
+                      (vim.keymap.set [:n :x] :k :gk {:buf true}))
           :desc "Enable wrapping for specific filetypes"})
 
 ; Gleam
@@ -27,7 +27,7 @@
 
 ; GDScript
 
-(when (vim.loop.fs_stat (.. (vim.fn.getcwd) :/project.godot))
+(when (vim.uv.fs_stat (.. (vim.fn.getcwd) :/project.godot))
   (vim.fn.serverstart :./godot.sock))
 
 ; Dockerfiles

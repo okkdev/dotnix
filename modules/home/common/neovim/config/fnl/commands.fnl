@@ -6,9 +6,9 @@
 (autocmd :InsertEnter {:callback (fn [] (set vim.o.relativenumber false))})
 (autocmd :InsertLeave {:callback (fn [] (set vim.o.relativenumber true))})
 
-(autocmd :TextYankPost
-         {:callback (fn [] (vim.hl.on_yank))
-          :desc "Highlight when yanking text"})
+(autocmd [:TextYankPost :TextPutPost]
+         {:callback (fn [] (vim.hl.hl_op))
+          :desc "Highlight yanked and pasted text"})
 
 (autocmd :TermOpen
          {:callback (fn []

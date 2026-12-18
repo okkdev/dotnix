@@ -39,6 +39,7 @@
 (set o.termguicolors true)
 (set o.textwidth 80)
 (set o.undofile true)
+(set o.updatetime 250)
 (set o.virtualedit :block)
 (set o.winborder :none)
 (set o.wrap false)
@@ -46,6 +47,7 @@
 ; Experimental builtin cmdline/message UI (replaces noice)
 (local ui2 (require :vim._core.ui2))
 
+(o.messagesopt:append "timeout:5000")
+
 (ui2.enable {:enable true
-             :msg {:targets {:progress :msg :echomsg :msg}
-                   :msg {:timeout 5000}}})
+             :msg {:targets {:progress :msg :echomsg :msg}}})
